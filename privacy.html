@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Alex Karpovage</title>
+<meta name="description" content="How alexkarpovage.com uses analytics and what it collects.">
+<link rel="canonical" href="https://alexkarpovage.com/privacy.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Alex Karpovage">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Alex Karpovage">
+<meta property="og:title" content="Privacy | Alex Karpovage">
+<meta property="og:description" content="How alexkarpovage.com uses analytics and what it collects.">
+<meta property="og:url" content="https://alexkarpovage.com/privacy.html">
+<meta property="og:image" content="https://alexkarpovage.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alex Karpovage, project manager and founder of Karpos Consulting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexkarpovage.com/og-image.png">
+<meta name="theme-color" content="#F6F0E8"><meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='.36'%3E%3Cstop offset='0' stop-color='%23E8504A'/%3E%3Cstop offset='1' stop-color='%23FFA36C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='%232A2C31'/%3E%3Ctext x='27' y='46' font-family='Georgia,serif' font-size='38' fill='%23F4F4F5' text-anchor='middle'%3EA%3C/text%3E%3Ccircle cx='47' cy='41' r='6' fill='url(%23g)'/%3E%3C/svg%3E">
+<!-- ANALYTICS: paste the alexkarpovage.com GA4 Measurement ID below. Nothing loads until the placeholder is replaced. -->
+<script>
+(function(){
+  var GA_ID="G-XXXXXXXXXX";
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  if(GA_ID.indexOf("X")===-1){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA_ID);}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("[data-track]");
+    if(a)try{gtag("event",a.getAttribute("data-track"),{location:a.getAttribute("data-loc")||"",page:location.pathname});}catch(x){}
+  });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@600&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="/" aria-label="Alex Karpovage, home">Alex Karpovage<span aria-hidden="true"></span></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/about.html">About</a></li>
+    <li class="hide-sm"><a href="/#work">Work with me</a></li>
+    <li><a href="/#links">Contact</a></li>
+  </ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="prose">
+  <h1>Privacy</h1>
+  <p class="lead" style="margin-top:20px">Last updated November 11, 2026.</p>
+  <h2>What this site collects</h2>
+  <p>This site uses Google Analytics to count visits and see which pages and links people use. Google Analytics sets cookies and collects data like your browser, device, rough location and the pages you view. It does not tell me who you are.</p>
+  <p>This site has no forms. If you email me, I use your email only to reply.</p>
+  <h2>Links to other sites</h2>
+  <p>Booking a call happens on karposconsulting.com, which has its own <a href="https://karposconsulting.com/privacy.html">privacy policy</a>.</p>
+  <h2>Your choices</h2>
+  <p>You can block cookies in your browser or use the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>.</p>
+  <h2>Questions</h2>
+  <p>Email <a href="mailto:hello@karposconsulting.com">hello@karposconsulting.com</a>.</p>
+</article></div>
+
+</main>
+<footer><div class="wrap">
+  <span>&copy; 2026 Alex Karpovage. Nokomis, Florida.</span>
+  <span><a href="https://karposconsulting.com/">Karpos Consulting</a> &middot; <a href="/privacy.html">Privacy</a></span>
+</div></footer>
+</body>
+</html>
