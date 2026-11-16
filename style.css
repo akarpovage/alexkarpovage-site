@@ -1,10 +1,10 @@
 /* alexkarpovage.com personal brand: ink, paper, evergreen, brass. Light mode only */
 :root{
-  --bg:#FAF9F5; --alt:#EEF1EB; --band:#1E3B30;
-  --text:#1C2B24; --muted:#4A5650; --accent:#2F6B52; --border:#DDE3DA;
-  --ph:#E2E8E0; --ph-text:#4A5650; --brass:#A9824B;
-  --on-band:#F3F5F1; --on-band-muted:#BFCEC5; --band-rule:#335346; --slate:#8C9BAF;
-  --sun:#2F6B52;
+  --bg:#F8F8F4; --alt:#E9EEE5; --band:#53695A;
+  --text:#262E28; --muted:#4E5850; --accent:#4F6B56; --border:#D9E0D4;
+  --ph:#DFE6DA; --ph-text:#4E5850; --brass:#A9824B;
+  --on-band:#F7F8F4; --on-band-muted:#E3EADF; --band-rule:#7A8F7F; --slate:#8C9BAF;
+  --sun:#4F6B56;
   --f-display:"Fraunces",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-tag:"Inter",system-ui,sans-serif;
   --max:1120px; color-scheme:light;
 }
@@ -20,7 +20,7 @@ img{max-width:100%;display:block}
 .skip:focus{left:16px}
 
 /* header */
-header.top{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--border)}
+header.top{position:sticky;top:0;z-index:5;background:rgba(248,248,244,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--border)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .name{font:400 24px/1 var(--f-display);color:var(--text);text-decoration:none;letter-spacing:.2px;white-space:nowrap}
 .name{display:inline-flex;align-items:center;gap:12px;font-weight:500;font-size:22px}
@@ -77,7 +77,7 @@ section.alt .card{background:var(--bg)}
 .band{background:var(--band);color:var(--on-band)}
 .band .tag{color:var(--on-band-muted)}
 .band .lead,.band p{color:var(--on-band-muted)}
-.band a{color:#D9BC8C}
+.band a{color:#F7F8F4}
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:32px;border-top:1px solid var(--band-rule)}
 .svc div{padding:20px 20px 4px 0;border-right:1px solid var(--band-rule);margin-right:20px}
 .svc div:last-child{border-right:0;margin-right:0}
@@ -88,7 +88,7 @@ section.alt .card{background:var(--bg)}
 .band .btn{border-color:var(--on-band);color:var(--on-band)}
 .band .btn:hover{background:var(--on-band);color:var(--band)}
 .band .btn.primary{background:var(--on-band);border:0;color:var(--band)}
-.band .btn.primary:hover{background:#D9BC8C}
+.band .btn.primary:hover{background:#E9EEE5}
 
 /* links */
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
