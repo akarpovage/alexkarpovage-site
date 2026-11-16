@@ -26,7 +26,7 @@
   var GA_ID="G-PF1DSX0ZTT";
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments);};
-  if(GA_ID.indexOf("X")===-1){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA_ID);}
+  if(GA_ID!=="G-XXXXXXXXXX"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA_ID);}
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("[data-track]");
     if(a)try{gtag("event",a.getAttribute("data-track"),{location:a.getAttribute("data-loc")||"",page:location.pathname});}catch(x){}
