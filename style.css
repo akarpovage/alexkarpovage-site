@@ -1,10 +1,10 @@
 /* alexkarpovage.com personal brand: ink, paper, evergreen, brass. Light mode only */
 :root{
-  --bg:#FBFAF7; --alt:#F1EEE8; --band:#1B2430;
-  --text:#1B2430; --muted:#4B5563; --accent:#2F5D50; --border:#E4DFD6;
-  --ph:#E8E3DA; --ph-text:#5B5F66; --brass:#A9824B;
-  --on-band:#F4F2EE; --on-band-muted:#C3C8CF; --band-rule:#344052; --slate:#8C9BAF;
-  --sun:#2F5D50;
+  --bg:#FAF9F5; --alt:#EEF1EB; --band:#1E3B30;
+  --text:#1C2B24; --muted:#4A5650; --accent:#2F6B52; --border:#DDE3DA;
+  --ph:#E2E8E0; --ph-text:#4A5650; --brass:#A9824B;
+  --on-band:#F3F5F1; --on-band-muted:#BFCEC5; --band-rule:#335346; --slate:#8C9BAF;
+  --sun:#2F6B52;
   --f-display:"Fraunces",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-tag:"Inter",system-ui,sans-serif;
   --max:1120px; color-scheme:light;
 }
@@ -20,7 +20,7 @@ img{max-width:100%;display:block}
 .skip:focus{left:16px}
 
 /* header */
-header.top{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--border)}
+header.top{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--border)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .name{font:400 24px/1 var(--f-display);color:var(--text);text-decoration:none;letter-spacing:.2px;white-space:nowrap}
 .name{display:inline-flex;align-items:center;gap:12px;font-weight:500;font-size:22px}
