@@ -219,3 +219,7 @@ body{background:var(--bg)}
 .kc-links{margin:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
 .letter .karpos-card a.kc-text{color:var(--on-band-muted);font:400 15px var(--f-body);text-decoration:underline;text-underline-offset:3px}
 .letter .karpos-card a.kc-text:hover{color:var(--on-band)}
+
+.mast{border-bottom:6px solid var(--sage)}
+.mast-sub{margin:28px auto 0;max-width:40ch;font:400 18px/1.5 "Libre Baskerville",Georgia,serif;color:var(--on-band-muted);text-align:center}
+.mast-hero{padding-bottom:56px}
