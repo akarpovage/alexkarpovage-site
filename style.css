@@ -208,3 +208,14 @@ body{background:var(--bg)}
 .mast-photo{margin:0 auto;width:min(340px,72vw)}
 .mast-photo .ph{aspect-ratio:4/5;border-radius:18px;background:var(--ph);color:var(--ph-text);display:flex;align-items:center;justify-content:center;font:500 14px var(--f-body);border:4px solid var(--sage);box-shadow:0 24px 48px -20px rgba(0,0,0,.55)}
 .karpos-card .svc{border-top:0}.karpos-card .svc div{border-right:0;margin-right:0;padding:0}.karpos-card .svc strong{margin-bottom:4px}
+
+/* Karpos card v2: plain list, serif heading, no grid */
+.karpos-card{padding:32px 32px 28px;border-radius:10px}
+.karpos-card h3{font:700 24px/1.2 "Libre Baskerville",Georgia,serif;color:var(--on-band);margin:0 0 18px;letter-spacing:0}
+.kc-list{list-style:none;margin:0 0 26px;padding:0}
+.kc-list li{font:400 16px/1.6 "Libre Baskerville",Georgia,serif;color:var(--on-band-muted);padding:10px 0;border-top:1px solid var(--band-rule)}
+.kc-list li:first-child{border-top:0;padding-top:0}
+.kc-list strong{color:var(--on-band);font-weight:700}
+.kc-links{margin:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.letter .karpos-card a.kc-text{color:var(--on-band-muted);font:400 15px var(--f-body);text-decoration:underline;text-underline-offset:3px}
+.letter .karpos-card a.kc-text:hover{color:var(--on-band)}
