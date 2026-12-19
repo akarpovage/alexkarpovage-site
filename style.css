@@ -1,4 +1,6 @@
 /* alexkarpovage.com personal brand, matched to the LinkedIn banner: charcoal green, sage, off-white, topo lines. Light mode only */
+/* COLORS AND FONTS: change the site's colors and fonts here, and every page updates.
+   --bg = page background, --band = dark sections, --accent = links, --sage = accent lines */
 :root{
   --bg:#F7F7F4; --alt:#EDF1EC; --band:#1F2522;
   --text:#1F2522; --muted:#4F5751; --accent:#55705A; --border:#DCE2DA;

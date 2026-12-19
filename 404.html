@@ -1,13 +1,21 @@
 <!doctype html>
 <html lang="en">
+<!-- ======================================================================
+     PAGE NOT FOUND
+     Shown automatically by GitHub Pages when someone visits a link that
+     doesn't exist on this site.
+     ====================================================================== -->
 <head>
+<!-- ---- Page basics: title and the description Google shows in search results ---- -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | Alex Karpovage</title>
 <meta name="description" content="This page doesn't exist.">
+<!-- ---- Search engine settings ---- -->
 <link rel="canonical" href="https://alexkarpovage.com/404.html">
 <meta name="robots" content="noindex, follow">
 <meta name="author" content="Alex Karpovage">
+<!-- ---- Link previews: what shows when this page is shared on LinkedIn, Facebook, texts, etc. ---- -->
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Alex Karpovage">
 <meta property="og:title" content="Page not found | Alex Karpovage">
@@ -18,34 +26,62 @@
 <meta property="og:image:alt" content="Alex Karpovage, project manager and founder of Karpos Consulting">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alexkarpovage.com/og-image.png">
+<!-- ---- Browser color and the round "AK" tab icon ---- -->
 <meta name="theme-color" content="#F7F7F4"><meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231F2522'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23839B83' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='%23EEEDE9' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
-<!-- ANALYTICS: paste the alexkarpovage.com GA4 Measurement ID below. Nothing loads until the placeholder is replaced. -->
+<!-- ======================================================================
+     ANALYTICS (Google Analytics 4)
+     Counts visits, and logs a click event for any link tagged
+     data-track="event_name". data-loc="..." records where on the page it was.
+     To change the tracking account, replace GOOGLE_ANALYTICS_ID below
+     (Google Analytics > Admin > Data streams).
+     ====================================================================== -->
 <script>
 (function(){
-  var GA_ID="G-PF1DSX0ZTT";
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){dataLayer.push(arguments);};
-  if(GA_ID!=="G-XXXXXXXXXX"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA_ID);}
-  document.addEventListener("click",function(e){
-    var a=e.target.closest&&e.target.closest("[data-track]");
-    if(a)try{gtag("event",a.getAttribute("data-track"),{location:a.getAttribute("data-loc")||"",page:location.pathname});}catch(x){}
+  // This site's Google Analytics ID
+  var GOOGLE_ANALYTICS_ID = "G-PF1DSX0ZTT";
+
+  // Load Google Analytics
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  var analyticsScript = document.createElement("script");
+  analyticsScript.async = true;
+  analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ANALYTICS_ID;
+  document.head.appendChild(analyticsScript);
+  gtag("js", new Date());
+  gtag("config", GOOGLE_ANALYTICS_ID);
+
+  // Log a click event whenever a tagged link is clicked
+  document.addEventListener("click", function(clickEvent){
+    var trackedLink = clickEvent.target.closest && clickEvent.target.closest("[data-track]");
+    if (trackedLink) {
+      try {
+        gtag("event", trackedLink.getAttribute("data-track"), {
+          location: trackedLink.getAttribute("data-loc") || "",   // where on the page
+          page: location.pathname                                   // which page
+        });
+      } catch (trackingError) {}
+    }
   });
 })();
 </script>
+<!-- ---- Fonts (Google Fonts: Inter and Libre Baskerville) and the site stylesheet ---- -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
+<!-- Hidden "skip to content" link for keyboard and screen reader users -->
 <a class="skip" href="#main">Skip to content</a>
+<!-- ==================== HEADER ==================== -->
 <header class="mast">
   <div class="wrap mast-in">
     <a class="name" href="/" aria-label="Alex Karpovage, home"><span class="mono" aria-hidden="true">AK</span>Alex Karpovage</a>
     <p class="mast-line">Project Management &amp; Financial Operations</p>
   </div>
 </header>
+<!-- ==================== PAGE CONTENT ==================== -->
 <main id="main">
 <div class="wrap"><article class="prose">
   <h1>That page doesn't exist.</h1>
@@ -53,6 +89,7 @@
 </article></div>
 
 </main>
+<!-- ==================== FOOTER ==================== -->
 <footer><div class="wrap">
   <span>&copy; 2026 Alex Karpovage. Nokomis, Florida.</span>
   <span><a href="https://karposconsulting.com/">Karpos Consulting</a> &middot; <a href="/privacy.html">Privacy</a></span>
