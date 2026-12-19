@@ -341,3 +341,22 @@ body.pf{background:var(--bg)}
 .pf-links a b{display:flex;align-items:center;gap:12px;font-weight:600}
 .pf-links .ico{width:20px;height:20px;flex:none;color:var(--band)}
 .pf-links a:hover .ico{color:var(--sage)}
+
+/* v8 (Dec 19 2026): text sits in light boxes over the topo lines, like karposconsulting.com */
+.pf-box{background:var(--bg);border-radius:18px;border-top:5px solid var(--sage);box-shadow:0 28px 56px -24px rgba(0,0,0,.6);padding:36px 40px}
+.pf-box h1,.pf-box h2{color:var(--band)}
+.pf-hero .pf-box .pf-role{color:#5E745E}
+.pf-box .pf-lede,.pf-karpos .pf-box p{color:var(--text)}
+.pf-karpos .pf-box .pf-karpos-line{color:var(--band)}
+.pf-box .pf-btn{border-color:var(--band);color:var(--band)}
+.pf-box .pf-btn:hover{background:var(--band);color:var(--on-band)}
+.pf-box .pf-btn-main,.pf-box .pf-btn-light{background:var(--band);border-color:var(--band);color:var(--on-band)}
+.pf-box .pf-btn-main:hover,.pf-box .pf-btn-light:hover{background:#3A4740;border-color:#3A4740;color:var(--on-band)}
+ul.pf-svc.pf-box{border-top:5px solid var(--sage);padding:12px 32px}
+.pf-svc.pf-box li{border-bottom:1px solid var(--border)}
+.pf-svc.pf-box li:last-child{border-bottom:0}
+.pf-svc.pf-box strong{color:var(--band)}
+.pf-svc.pf-box span{color:var(--muted)}
+.pf-karpos-in{align-items:stretch}
+@media (max-width:860px){.pf-box{padding:28px 22px}ul.pf-svc.pf-box{padding:6px 22px}}
+ul.pf-svc.pf-box{display:flex;flex-direction:column;justify-content:space-evenly}
