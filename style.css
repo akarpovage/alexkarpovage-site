@@ -336,3 +336,8 @@ body.pf{background:var(--bg)}
 @media (min-width:761px){.pf-follow-cols{grid-template-columns:1fr 1fr}}
 .pf-hero,.pf-karpos{background-position:center bottom}
 .pf-karpos{background-clip:padding-box}
+
+/* v7 (Dec 19 2026): social icons */
+.pf-links a b{display:flex;align-items:center;gap:12px;font-weight:600}
+.pf-links .ico{width:20px;height:20px;flex:none;color:var(--band)}
+.pf-links a:hover .ico{color:var(--sage)}
