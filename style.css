@@ -360,3 +360,10 @@ ul.pf-svc.pf-box{border-top:5px solid var(--sage);padding:12px 32px}
 .pf-karpos-in{align-items:stretch}
 @media (max-width:860px){.pf-box{padding:28px 22px}ul.pf-svc.pf-box{padding:6px 22px}}
 ul.pf-svc.pf-box{display:flex;flex-direction:column;justify-content:space-evenly}
+
+/* v9 (Dec 19 2026): softer sage box color instead of off-white */
+.pf-box{background:#D5DED3;border-top-color:#6F876E}
+ul.pf-svc.pf-box{border-top-color:#6F876E}
+.pf-svc.pf-box li{border-bottom-color:#B9C6B7}
+.pf-hero .pf-box .pf-role{color:#4D634D}
+.pf-svc.pf-box span{color:#3F4A43}
