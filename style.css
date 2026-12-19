@@ -367,3 +367,13 @@ ul.pf-svc.pf-box{border-top-color:#6F876E}
 .pf-svc.pf-box li{border-bottom-color:#B9C6B7}
 .pf-hero .pf-box .pf-role{color:#4D634D}
 .pf-svc.pf-box span{color:#3F4A43}
+
+/* v10 (Dec 19 2026): soften remaining white, match photo frames */
+.pf-card:not(.pf-card-dark),.pf-links a{background:#EEF2EC;border-color:#D7DFD5}
+.pf-links a:hover{background:#E4EBE2}
+.pf-family-pic img{border-color:var(--sage)}
+.pf-card-dark:hover{box-shadow:0 18px 36px -20px rgba(31,37,34,.6)}
+.pf-card-dark{transition:box-shadow .2s}
+.pf-card:not(.pf-card-dark){border-top-color:var(--sage)}
+@media (max-width:560px){.pf-box .pf-btns{flex-direction:column}.pf-box .pf-btn{width:100%;justify-content:center;text-align:center;padding:10px 20px}}
+@media (max-width:860px){.pf-family-pic{margin-left:auto!important;margin-right:auto!important}}
