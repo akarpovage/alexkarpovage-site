@@ -317,3 +317,13 @@ body.pf{background:var(--bg)}
 @media (max-width:760px){.pf-follow{padding:56px 0 64px}.pf-follow-cols{grid-template-columns:1fr;gap:28px}}
 .pf-head .pf-head-btn{white-space:nowrap}
 @media (max-width:420px){.pf-head .pf-head-btn{font-size:13px;padding:8px 12px}.pf-head .name{font-size:16px;gap:8px}.pf-head .mono{width:32px;height:32px;font-size:12px}}
+
+/* v5 (Dec 19 2026): career highlight numbers */
+.pf-stats{list-style:none;padding:0;margin:40px auto 0;max-width:1040px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pf-stats li{background:#fff;border:1px solid var(--border);border-top:4px solid var(--sage);border-radius:14px;padding:22px 20px}
+.pf-stats strong{display:block;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:32px;line-height:1.1;color:var(--band);margin-bottom:8px}
+.pf-stats span{display:block;font-size:15px;line-height:1.45;color:var(--muted,#4F5751)}
+.pf-story .pf-more{text-align:center;font:500 16px/1.5 Inter,system-ui,sans-serif;margin:24px 0 0}
+.pf-story .pf-more a{color:var(--band);font-weight:600;text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:3px}
+@media (max-width:900px){.pf-stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.pf-stats{gap:10px}.pf-stats li{padding:16px 14px}.pf-stats strong{font-size:22px}.pf-stats span{font-size:13.5px}}
