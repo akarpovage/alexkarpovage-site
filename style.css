@@ -329,3 +329,10 @@ body.pf{background:var(--bg)}
 .pf-story .pf-more a{color:var(--band);font-weight:600;text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:3px}
 @media (max-width:900px){.pf-stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.pf-stats{gap:10px}.pf-stats li{padding:16px 14px}.pf-stats strong{font-size:22px}.pf-stats span{font-size:13.5px}}
+
+/* v6 (Dec 19 2026): sticky header, even follow columns, anchor offsets */
+.pf-head{position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.pf [id]{scroll-margin-top:84px}
+@media (min-width:761px){.pf-follow-cols{grid-template-columns:1fr 1fr}}
+.pf-hero,.pf-karpos{background-position:center bottom}
+.pf-karpos{background-clip:padding-box}
