@@ -1,6 +1,7 @@
 /* =====================================================================
    HILLS AND SMALL DETAILS
    - every <div class="ridge"> becomes a dark hill that leads into a dark section
+     (add data-color="sage" for the light one above Follow along)
    - map lines ring out around the family photo
    - "Hi" turns into good morning, afternoon or evening
    ===================================================================== */
@@ -35,9 +36,10 @@
   function buildSmall() {
     document.querySelectorAll(".ridge").forEach(function (spot, n) {
       var width = spot.clientWidth, tall = spot.clientHeight; if (spot.dataset.width == width) return; spot.dataset.width = width; spot.textContent = "";
-      var ridge = { top: "#192620", low: "#192620", line: "rgba(200,214,196,.13)", gap: .07, near: 1, seed: 3 + n * 5.7, rough: 1.5 };
+      var light = spot.dataset.color == "sage", color = light ? "#B9C9B6" : "#192620";      // matches --sage and --deep in site.css
+      var ridge = { top: color, low: color, line: light ? "rgba(25,38,32,.20)" : "rgba(200,214,196,.13)", gap: .07, near: 1, seed: 3 + n * 5.7, rough: 1.5 };
       var canvas = paintRidge(ridge, width, tall, 230, function (x) { return 6 + (1 - outline(x / 900, ridge)) * tall * .62; }), pen = canvas.getContext("2d");
-      var fade = pen.createLinearGradient(0, tall * .6, 0, tall); fade.addColorStop(0, "rgba(25,38,32,0)"); fade.addColorStop(1, "#192620"); pen.globalCompositeOperation = "source-atop"; pen.fillStyle = fade; pen.fillRect(0, 0, width, tall);      // the lines melt into the section below
+      var fade = pen.createLinearGradient(0, tall * .6, 0, tall); fade.addColorStop(0, light ? "rgba(185,201,182,0)" : "rgba(25,38,32,0)"); fade.addColorStop(1, color); pen.globalCompositeOperation = "source-atop"; pen.fillStyle = fade; pen.fillRect(0, 0, width, tall);      // the lines melt into the section below
       spot.appendChild(canvas);
     });
   }
