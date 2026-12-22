@@ -35,13 +35,13 @@
       "float line(float h,float w){float f=fwidth(h);return 1.-smoothstep(f*(w-.6),f*(w+.6),abs(fract(h-.5)-.5));}",
       "void main(){vec2 p=vec2(gl_FragCoord.x,size.y*sharp-gl_FragCoord.y)/sharp;float h=land(p),d=away(p);",
       " float light=(land(p+vec2(5.,5.))-h)*-.16;",                                                           // slopes facing the light are a touch brighter
-      " vec3 low=vec3(.804,.847,.792),high=vec3(.945,.929,.839),mist=vec3(.867,.894,.839);",
-      " vec3 c=mix(low,high,clamp(h/11.+.3,0.,1.))+clamp(light,-.05,.05);",
+      " vec3 low=vec3(.112,.170,.138),high=vec3(.262,.372,.305),mist=vec3(.141,.208,.173);",
+      " vec3 c=mix(low,high,clamp(h/11.+.18,0.,1.))+clamp(light*.7,-.035,.035);",
       // the words: distance from the text block, so the map melts away behind it
       " vec2 q=max(max(quiet.xy-p,p-quiet.zw),0.);float clear=smoothstep(14.,170.,length(q))*(menu>0.?smoothstep(menu*.72,menu*1.5,p.y):1.);c=mix(mist,c,clear);",
       " float shown=clear*smoothstep(open,open-220.,d);",
-      " c=mix(c,vec3(.27,.38,.30),line(h,.5*sharp*.9)*.42*shown);c=mix(c,vec3(.20,.31,.24),line(h/5.,.5*sharp*1.6)*.40*shown);",
-      " float near=push.z*exp(-dot(p-push.xy,p-push.xy)/26000.);c=mix(c,vec3(.12,.16,.13),line(h,.5*sharp*1.3)*.45*near*shown);",      // lines darken near the cursor
+      " c=mix(c,vec3(.725,.788,.714),line(h,.5*sharp*.9)*.34*shown);c=mix(c,vec3(.80,.86,.78),line(h/5.,.5*sharp*1.6)*.42*shown);",
+      " float near=push.z*exp(-dot(p-push.xy,p-push.xy)/26000.);c=mix(c,vec3(.953,.890,.682),line(h,.5*sharp*1.3)*.85*near*shown);",      // lines catch the light near the cursor
       " gl_FragColor=vec4(c,1.);}"].join("\n")]].forEach(function (part) { var s = gl.createShader(part[0]); gl.shaderSource(s, part[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && window.console) console.warn("summit", gl.getShaderInfoLog(s)); gl.attachShader(program, s); });
     gl.linkProgram(program);
     if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -79,10 +79,10 @@
 
   // no graphics chip: the same map, drawn once
   function plain() {
-    var pen = canvas.getContext("2d"); if (!pen) return; pen.setTransform(sharp, 0, 0, sharp, 0, 0); pen.fillStyle = "#D2DCCF"; pen.fillRect(0, 0, W, H);
-    var glow = pen.createRadialGradient(spot.x, spot.y, spot.r, spot.x, spot.y, spot.r * 4.6); glow.addColorStop(0, "#F1EDD6"); glow.addColorStop(1, "rgba(210,220,207,0)"); pen.fillStyle = glow; pen.fillRect(0, 0, W, H);
-    var levels = []; for (var i = -5; i < 15; i++) levels.push(i); Contours.lines(landPlain, W, H, 7, levels).forEach(function (path, n) { var bold = (levels[n] + 10) % 5 == 0; pen.lineWidth = bold ? 1.7 : 1; pen.strokeStyle = bold ? "rgba(62,90,70,.5)" : "rgba(72,100,80,.34)"; pen.stroke(path); });
-    var q = spot.quiet; pen.save(); pen.filter = "blur(34px)"; pen.fillStyle = "#DDE4D6"; pen.fillRect(q[0] - 50, q[1] - 40, q[2] - q[0] + 100, q[3] - q[1] + 80); if (menu) pen.fillRect(-60, -60, W + 120, menu.offsetHeight + 60); pen.restore();
+    var pen = canvas.getContext("2d"); if (!pen) return; pen.setTransform(sharp, 0, 0, sharp, 0, 0); pen.fillStyle = "#20302A"; pen.fillRect(0, 0, W, H);
+    var glow = pen.createRadialGradient(spot.x, spot.y, spot.r, spot.x, spot.y, spot.r * 4.6); glow.addColorStop(0, "#435F4E"); glow.addColorStop(1, "rgba(32,48,42,0)"); pen.fillStyle = glow; pen.fillRect(0, 0, W, H);
+    var levels = []; for (var i = -5; i < 15; i++) levels.push(i); Contours.lines(landPlain, W, H, 7, levels).forEach(function (path, n) { var bold = (levels[n] + 10) % 5 == 0; pen.lineWidth = bold ? 1.7 : 1; pen.strokeStyle = bold ? "rgba(200,216,196,.42)" : "rgba(185,201,182,.26)"; pen.stroke(path); });
+    var q = spot.quiet; pen.save(); pen.filter = "blur(34px)"; pen.fillStyle = "#24352C"; pen.fillRect(q[0] - 50, q[1] - 40, q[2] - q[0] + 100, q[3] - q[1] + 80); if (menu) pen.fillRect(-60, -60, W + 120, menu.offsetHeight + 60); pen.restore();
   }
 
   // ---------- motion ----------

@@ -30,12 +30,12 @@
   var levels = [], i; for (i = 0; i < 44; i++) levels.push(-.14 + i * .034);
   var lines = Contours.lines(function (x, y) { return height(x - EDGE, y - EDGE); }, FULL, FULL, 9, levels);
 
-  // soft shading under the lines: low ground is sage, high ground catches the light
+  // soft shading under the lines: low ground is deep green, high ground is lighter
   var relief = (function () {
     var size = 230, c = document.createElement("canvas"); c.width = c.height = size; var p = c.getContext("2d"), pic = p.createImageData(size, size), k = 0, s = FULL / size;
     for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
       var mx = x * s - EDGE, my = y * s - EDGE, h = height(mx, my), light = (height(mx + 9, my + 9) - h) * -9, t = Math.max(0, Math.min(1, h / 1.25));
-      [[203, 214, 200], [237, 234, 212]].reduce(function (low, high) { for (var n = 0; n < 3; n++) pic.data[k++] = low[n] + (high[n] - low[n]) * t + light * 46; }); pic.data[k++] = 255;
+      [[30, 45, 37], [74, 104, 85]].reduce(function (low, high) { for (var n = 0; n < 3; n++) pic.data[k++] = low[n] + (high[n] - low[n]) * t + light * 34; }); pic.data[k++] = 255;
     }
     p.putImageData(pic, 0, 0); return c;
   })();
@@ -58,22 +58,22 @@
     pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, canvas.width, canvas.height);
     pen.setTransform(k, 0, 0, k, (midX - cx * zoom) * sharp, (midY - cy * zoom) * sharp);
     pen.drawImage(relief, -EDGE, -EDGE, FULL, FULL);
-    pen.save(); pen.translate(-EDGE, -EDGE); lines.forEach(function (l, n) { var bold = n % 5 == 0; pen.strokeStyle = bold ? "rgba(62,90,70,.50)" : "rgba(72,100,80,.30)"; pen.lineWidth = (bold ? 1.5 : .9) / zoom; pen.stroke(l); }); pen.restore();
+    pen.save(); pen.translate(-EDGE, -EDGE); lines.forEach(function (l, n) { var bold = n % 5 == 0; pen.strokeStyle = bold ? "rgba(200,216,196,.42)" : "rgba(185,201,182,.24)"; pen.lineWidth = (bold ? 1.5 : .9) / zoom; pen.stroke(l); }); pen.restore();
     pen.lineCap = pen.lineJoin = "round";
     // what's ahead is dotted, what's behind him is solid
-    var done = Math.round(at * 40), n; pen.beginPath(); path.forEach(function (p, m) { m ? pen.lineTo(p[0], p[1]) : pen.moveTo(p[0], p[1]); }); pen.setLineDash([1 / zoom, 9 / zoom]); pen.lineWidth = 3 / zoom; pen.strokeStyle = "rgba(31,37,34,.55)"; pen.stroke(); pen.setLineDash([]);
-    pen.beginPath(); for (n = 0; n <= done && n < path.length; n++) n ? pen.lineTo(path[n][0], path[n][1]) : pen.moveTo(path[n][0], path[n][1]); pen.lineTo(here[0], here[1]); pen.lineWidth = 9 / zoom; pen.strokeStyle = "rgba(238,238,218,.85)"; pen.stroke(); pen.lineWidth = 4.5 / zoom; pen.strokeStyle = "#1F2522"; pen.stroke();
+    var done = Math.round(at * 40), n; pen.beginPath(); path.forEach(function (p, m) { m ? pen.lineTo(p[0], p[1]) : pen.moveTo(p[0], p[1]); }); pen.setLineDash([1 / zoom, 9 / zoom]); pen.lineWidth = 3 / zoom; pen.strokeStyle = "rgba(240,239,228,.6)"; pen.stroke(); pen.setLineDash([]);
+    pen.beginPath(); for (n = 0; n <= done && n < path.length; n++) n ? pen.lineTo(path[n][0], path[n][1]) : pen.moveTo(path[n][0], path[n][1]); pen.lineTo(here[0], here[1]); pen.lineWidth = 9 / zoom; pen.strokeStyle = "rgba(25,38,32,.85)"; pen.stroke(); pen.lineWidth = 4.5 / zoom; pen.strokeStyle = "#F3E3AE"; pen.stroke();
     // places and their names
     STOPS.forEach(function (stop, m) {
-      var x = stop.x * MAP, y = stop.y * MAP, near = Math.max(0, Math.min(1, (at - m + .35) * 4)); pen.beginPath(); pen.arc(x, y, 6.5 / zoom, 0, 7); pen.fillStyle = near > .5 ? "#1F2522" : "#E6EADB"; pen.fill(); pen.lineWidth = 2 / zoom; pen.strokeStyle = "#1F2522"; pen.stroke();
+      var x = stop.x * MAP, y = stop.y * MAP, near = Math.max(0, Math.min(1, (at - m + .35) * 4)); pen.beginPath(); pen.arc(x, y, 6.5 / zoom, 0, 7); pen.fillStyle = near > .5 ? "#F3E3AE" : "#24352C"; pen.fill(); pen.lineWidth = 2 / zoom; pen.strokeStyle = "#F3E3AE"; pen.stroke();
       var current = Math.round(goal) == m, big = wide ? 17 : 14.5; if (!near || !wide && !current) return; pen.globalAlpha = near; pen.font = "italic 400 " + big / zoom + "px 'Libre Baskerville', Georgia, serif"; pen.textBaseline = "middle"; pen.textAlign = stop.side > 0 ? "left" : "right";
-      if (wide && !current) { var edge = midX + (x - cx) * zoom + stop.side * (27 + pen.measureText(stop.name).width * zoom); if (edge < (W < innerWidth ? W * .2 : 8) || edge > W - 8) { pen.globalAlpha = 1; return; } }      // no half-cut names at the edges
+      if (wide && !current) { var edge = midX + (x - cx) * zoom + stop.side * (27 + pen.measureText(stop.name).width * zoom); if (edge < (W < innerWidth ? W * .1 : 8) || edge > W - 8) { pen.globalAlpha = 1; return; } }      // no half-cut names at the edges
       var lx = x + stop.side * 27 / zoom; if (!wide) { pen.textAlign = "center"; lx = x; y += 38 / zoom; }      // phones show one name at a time, under the marker
-      pen.lineWidth = 6 / zoom; pen.strokeStyle = "rgba(226,231,214,.92)"; pen.strokeText(stop.name, lx, y); pen.fillStyle = "#1F2522"; pen.fillText(stop.name, lx, y); pen.globalAlpha = 1;
+      pen.lineWidth = 6 / zoom; pen.strokeStyle = "rgba(30,45,37,.92)"; pen.strokeText(stop.name, lx, y); pen.fillStyle = "#F0EFE4"; pen.fillText(stop.name, lx, y); pen.globalAlpha = 1;
     });
     // the AK marker
-    pen.beginPath(); pen.arc(here[0], here[1], 19 / zoom, 0, 7); pen.fillStyle = "#1F2522"; pen.fill(); pen.lineWidth = 2.5 / zoom; pen.strokeStyle = "#E9E4C6"; pen.stroke();
-    pen.font = "700 " + 13 / zoom + "px Inter, Arial, sans-serif"; pen.fillStyle = "#EEEDE9"; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.fillText("AK", here[0], here[1] + .6 / zoom);
+    pen.beginPath(); pen.arc(here[0], here[1], 19 / zoom, 0, 7); pen.fillStyle = "#F3E3AE"; pen.fill(); pen.lineWidth = 3 / zoom; pen.strokeStyle = "#192620"; pen.stroke();
+    pen.font = "700 " + 13 / zoom + "px Inter, Arial, sans-serif"; pen.fillStyle = "#192620"; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.fillText("AK", here[0], here[1] + .6 / zoom);
   }
 
   // ---------- which stop is being read ----------

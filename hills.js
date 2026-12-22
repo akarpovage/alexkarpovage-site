@@ -35,9 +35,9 @@
   function buildSmall() {
     document.querySelectorAll(".ridge").forEach(function (spot, n) {
       var width = spot.clientWidth, tall = spot.clientHeight; if (spot.dataset.width == width) return; spot.dataset.width = width; spot.textContent = "";
-      var ridge = { top: "#1F2522", low: "#1F2522", line: "rgba(200,214,196,.13)", gap: .07, near: 1, seed: 3 + n * 5.7, rough: 1.5 };
+      var ridge = { top: "#192620", low: "#192620", line: "rgba(200,214,196,.13)", gap: .07, near: 1, seed: 3 + n * 5.7, rough: 1.5 };
       var canvas = paintRidge(ridge, width, tall, 230, function (x) { return 6 + (1 - outline(x / 900, ridge)) * tall * .62; }), pen = canvas.getContext("2d");
-      var fade = pen.createLinearGradient(0, tall * .6, 0, tall); fade.addColorStop(0, "rgba(31,37,34,0)"); fade.addColorStop(1, "#1F2522"); pen.globalCompositeOperation = "source-atop"; pen.fillStyle = fade; pen.fillRect(0, 0, width, tall);      // the lines melt into the section below
+      var fade = pen.createLinearGradient(0, tall * .6, 0, tall); fade.addColorStop(0, "rgba(25,38,32,0)"); fade.addColorStop(1, "#192620"); pen.globalCompositeOperation = "source-atop"; pen.fillStyle = fade; pen.fillRect(0, 0, width, tall);      // the lines melt into the section below
       spot.appendChild(canvas);
     });
   }
@@ -51,7 +51,7 @@
     var cx = r.left - g.left + r.width / 2, cy = r.top - g.top + r.height / 2, levels = [], reach = width < 900 ? 9 : 15, gap = width < 900 ? 24 : 32; for (var i = 1; i <= reach; i++) levels.push(i);
     Contours.lines(function (x, y) { // how far this spot is from the edge of the photo, with some wander the further out it gets
       var dx = Math.max(0, Math.abs(x - cx) - r.width / 2 + 24), dy = Math.max(0, Math.abs(y - cy) - r.height / 2 + 24), away = (Math.hypot(dx, dy) - 24) / gap; return away + Contours.bumps(x / 210, y / 210) * Math.min(2.2, Math.max(0, away) * .45);
-    }, width, tall, 7, levels).forEach(function (path, i) { pen.globalAlpha = Math.pow(1 - i / reach, 1.2) * .75; pen.strokeStyle = "#7F977F"; pen.lineWidth = i % 4 == 3 ? 1.8 : 1; pen.stroke(path); });
+    }, width, tall, 7, levels).forEach(function (path, i) { pen.globalAlpha = Math.pow(1 - i / reach, 1.2) * .75; pen.strokeStyle = "#A9BDA8"; pen.lineWidth = i % 4 == 3 ? 1.8 : 1; pen.stroke(path); });
     ground.insertBefore(canvas, ground.firstChild);
   }
   buildSmall(); buildRings();
