@@ -2,8 +2,10 @@
 <html lang="en">
 <!-- ======================================================================
      HOME PAGE (alexkarpovage.com)
-     Alex's personal site. One long page: hero, story, Karpos Consulting,
-     past work, family and social links. Colors and layout live in style.css.
+     Alex's personal site. One long page: hero, story, the trail (past work
+     on a map), Karpos Consulting, family and social links.
+     Colors and layout: site.css. Top map: summit.js. Career map: trail.js.
+     Dark hills and the lines around the family photo: hills.js.
      ====================================================================== -->
 <head>
 <!-- ---- Page basics: title and the description Google shows in search results ---- -->
@@ -27,8 +29,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alexkarpovage.com/og-image.jpg">
 <!-- ---- Browser color and the round "AK" tab icon ---- -->
-<meta name="theme-color" content="#1F2522"><meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231F2522'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23839B83' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='%23EEEDE9' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#24352C"><meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2324352C'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23F3E3AE' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='%23EEEDE9' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/headshot.jpg">
 <!-- ---- Google profile info: tells search engines who Alex is, where he works and his social links ---- -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://alexkarpovage.com/#alex","name":"Alex Karpovage","url":"https://alexkarpovage.com/","image":"https://alexkarpovage.com/headshot.jpg","jobTitle":"Founder","worksFor":{"@type":"Organization","name":"Karpos Consulting, LLC","url":"https://karposconsulting.com/"},"address":{"@type":"PostalAddress","addressLocality":"Nokomis","addressRegion":"FL","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of South Florida"},"knowsAbout":["Project management","Business operations","Product management","Treasury and finance","Business systems"],"sameAs":["https://www.linkedin.com/in/alexkarpovage/","https://www.instagram.com/alex_karpovage/","https://x.com/AlexKarpovage","https://www.facebook.com/alex.karpovage","https://karposconsulting.com/"]}</script>
@@ -72,76 +74,124 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/style.css?v=19">
+<link rel="stylesheet" href="/site.css?v=1">
 </head>
-<body class="pf">
+<body>
 <!-- Hidden "skip to content" link for keyboard and screen reader users -->
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ==================== HEADER: name and top menu ==================== -->
-<header class="pf-head">
-  <div class="wrap pf-head-in">
+<header class="head">
+  <div class="wrap">
     <a class="name" href="/" aria-label="Alex Karpovage, home"><span class="mono" aria-hidden="true">AK</span>Alex Karpovage</a>
     <nav aria-label="Main">
       <a href="#story">Story</a>
       <a href="#work">Work</a>
       <a href="#follow">Follow</a>
-      <a class="pf-head-btn" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=header" data-track="karpos_site" data-loc="header">Karpos Consulting</a>
+      <a class="btn btn-main" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=header" data-track="karpos_site" data-loc="header">Karpos Consulting</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<!-- ==================== HERO: photo, name, one-line intro and main buttons ==================== -->
-<section class="pf-hero">
-  <div class="wrap pf-hero-in">
-    <figure class="pf-photo"><img src="/headshot.jpg" alt="Alex Karpovage" width="800" height="800"></figure>
-    <div class="pf-hero-copy pf-box">
-      <h1>Alex Karpovage</h1>
-      <p class="pf-role">Founder of Karpos Consulting. Project manager, husband and dad.</p>
-      <p class="pf-lede">I believe good work should outlast the person who built it. For 10+ years I&#39;ve helped teams turn busy, messy work into systems that run, across people, operations, product, projects and finance. Now I help business owners do the same.</p>
-      <div class="pf-btns">
-        <a class="pf-btn pf-btn-main" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=hero" data-track="karpos_site" data-loc="hero">Visit Karpos Consulting</a>
-        <a class="pf-btn" href="https://www.linkedin.com/in/alexkarpovage/" target="_blank" rel="noopener" data-track="social_linkedin" data-loc="hero">Follow me on LinkedIn</a>
-      </div>
+<!-- ==================== HERO: photo, hello, one-line intro, buttons. The map behind is drawn by summit.js ==================== -->
+<section class="hero">
+  <div class="summit" aria-hidden="true">
+    <canvas></canvas>
+    <!-- the trail up to the photo: a dotted line, then a solid one that draws itself -->
+    <svg><path class="ahead"></path><path class="edge" pathLength="1"></path><path class="walked" pathLength="1"></path><circle r="6.5"></circle><circle r="6.5"></circle><circle r="6.5"></circle><circle r="6.5"></circle></svg>
+  </div>
+  <div class="wrap hero-in">
+    <img class="me" src="/headshot.jpg" alt="Alex Karpovage" width="800" height="800" fetchpriority="high">
+    <div class="hero-words">
+    <!-- "Hi" changes to good morning, afternoon or evening by the visitor's clock -->
+    <h1><span class="hello"><span data-hello>Hi</span>,</span> I&rsquo;m Alex Karpovage.</h1>
+    <p class="role">Founder of Karpos Consulting. Project manager, husband and dad.</p>
+    <p class="lede">I believe good work should outlast the person who built it. For <span class="keep">10+ years</span> I&rsquo;ve helped teams turn busy, messy work into systems that run. Now I help business owners do the same.</p>
+    <div class="btns">
+      <a class="btn btn-main" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=hero" data-track="karpos_site" data-loc="hero">Visit Karpos Consulting</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/alexkarpovage/" target="_blank" rel="noopener" data-track="social_linkedin" data-loc="hero">Follow me on LinkedIn</a>
+    </div>
+    </div>
+  </div>
+</section>
+<div class="ridge" aria-hidden="true"></div>
+
+<!-- ==================== MY STORY: a short letter (menu link: Story) ==================== -->
+<section class="story dark" id="story">
+  <div class="wrap">
+    <h2>Different rooms, same pattern.</h2>
+    <div>
+      <p>I&rsquo;ve worked a customer service desk, a college admissions office, a nonprofit and a growing education company. In every one, the work ran through one or two people, and when they were out, everything stalled.</p>
+      <p>I got good at fixing that. Building systems that let a few people carry a lot became the thread through everything I&rsquo;ve done.</p>
+      <p class="small">I live in Nokomis, Florida, and studied Marketing and Entrepreneurship at the University of South Florida.</p>
     </div>
   </div>
 </section>
 
-<!-- ==================== QUICK FACTS STRIP ==================== -->
-<div class="pf-strip">
-  <div class="wrap">
-    <span>Nokomis, Florida</span><i aria-hidden="true"></i>
-    <span>10+ years experience</span><i aria-hidden="true"></i>
-    <span>USF, Marketing and Entrepreneurship</span>
-  </div>
-</div>
-
-<!-- ==================== MY STORY: background (menu link: Story) ==================== -->
-<section class="pf-story pf-ground" id="story">
-  <div class="pf-narrow pf-box pf-box-light">
-    <h2>My story</h2>
-    <p>I started at 17 behind the customer service desk at Publix and stayed almost six years. That&#39;s where I learned what customer service really is. I learned to value people and relationships, to work hard, and the basics of management, finance and accountability.</p>
-    <p>Since then I&#39;ve spent five years running operations, facilities and events for nonprofit organizations, then moved into product, operations and finance at a growing education company. Different rooms, same pattern: the work runs through one or two people, and when they&#39;re out, everything stalls. I got good at fixing that. Building systems that let a few people carry a lot became the thread through everything I&#39;ve done.</p>
-    <p>That&#39;s why I started Karpos Consulting. I want every owner I work with to have a business that runs without them holding it all together.</p>
+<!-- ==================== THE TRAIL: past work as stops on a map (menu link: Work) ====================
+     The map is drawn by trail.js. To add a stop, copy one <li class="stop"> here
+     and add its place on the map to STOPS at the top of trail.js, in the same order. -->
+<section class="trail" id="work">
+  <h2 class="trail-head">The trail so far</h2>
+  <div class="trail-map" aria-hidden="true"><canvas></canvas></div>
+  <div class="wrap trail-list">
+    <ol>
+      <li class="stop">
+        <h3>Customer service at Publix</h3>
+        <span class="when">Started at 17</span>
+        <p>I worked behind the customer service desk for almost six years. That&rsquo;s where I learned what customer service really is. I learned to value people and relationships, to work hard, and the basics of management, finance and accountability.</p>
+      </li>
+      <li class="stop">
+        <h3>College admissions</h3>
+        <span class="when">2020 to 2022</span>
+        <p>Projects and admissions for a private college, with a simple process that recruited 25+ students.</p>
+      </li>
+      <li class="stop">
+        <h3>Nonprofit operations</h3>
+        <span class="when">2022 to 2025</span>
+        <p>Budget, leadership team, facilities and events for 400+ people at a growing nonprofit.</p>
+      </li>
+      <li class="stop">
+        <h3>Product launches</h3>
+        <span class="when">2025</span>
+        <p>Roadmaps and website launches in <span class="keep">two-week</span> sprints. Promoted twice in a year and named Rookie of the Year.</p>
+      </li>
+      <li class="stop">
+        <h3>A mastermind community</h3>
+        <span class="when">2025 to 2026</span>
+        <p>Owned it end to end, from pricing and funnel to member portal and referrals.</p>
+      </li>
+      <li class="stop">
+        <h3>Treasury and finance</h3>
+        <span class="when">2025 to 2026</span>
+        <p>Banking, merchant processing, forecasting and investor support at a growing company.</p>
+      </li>
+      <li class="stop">
+        <h3>Karpos Consulting</h3>
+        <span class="when">2026</span>
+        <p>My consulting firm. The brand, website, client system and a library of 20 guides, kits and Playbooks.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ==================== WHAT I'M BUILDING NOW: Karpos Consulting and its services ==================== -->
-<section class="pf-karpos" id="karpos">
-  <div class="wrap pf-karpos-in">
-    <div class="pf-box">
-      <h2>What I'm building now</h2>
-      <p class="pf-karpos-line">Karpos Consulting: business consulting, built to last.</p>
-      <p>Karpos Consulting helps business owners set up the foundation, systems and tools underneath their business. We build it together, the owner keeps everything, and they get one price and one deadline in writing before we start. Karpos (said KAR-pohs) is Greek for fruit, and it echoes my last name.</p>
-      <div class="pf-btns">
-        <a class="pf-btn pf-btn-light" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=building" data-track="karpos_site" data-loc="building">Visit karposconsulting.com</a>
-        <a class="pf-btn pf-btn-ghost" href="https://karposconsulting.com/health-check.html?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=building" data-track="karpos_health_check" data-loc="building">Free Business Health Check</a>
+<div class="ridge" aria-hidden="true"></div>
+<section class="karpos dark" id="karpos">
+  <div class="wrap">
+    <div>
+      <h2>What I&rsquo;m building now</h2>
+      <p class="why">I started Karpos Consulting because I want every owner I work with to have a business that runs without them holding it all together.</p>
+      <p>We set up the foundation, systems and tools underneath the business. We build it together, the owner keeps everything, and they get one price and one deadline in writing before we start. Karpos (said <span class="keep">KAR-pohs</span>) is Greek for fruit, and it echoes my last name.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=building" data-track="karpos_site" data-loc="building">Visit Karpos Consulting</a>
+        <a class="btn btn-line" href="https://karposconsulting.com/health-check.html?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=building" data-track="karpos_health_check" data-loc="building">Free Business Health Check</a>
       </div>
     </div>
     <!-- Karpos service list: keep these names matched to karposconsulting.com -->
-    <ul class="pf-svc pf-box">
+    <ul class="services">
       <li><strong>Build Right</strong><span>Plan and launch a new product or service</span></li>
       <li><strong>Run Smoother</strong><span>Project management and operations setup</span></li>
       <li><strong>Grow Smarter</strong><span>Lead capture, follow-up and payments setup</span></li>
@@ -150,52 +200,11 @@
   </div>
 </section>
 
-<!-- ==================== THINGS I'VE BUILT: project cards (menu link: Work) ==================== -->
-<section class="pf-work pf-ground" id="work">
-  <div class="wrap pf-box pf-box-light">
-    <h2>Things I've built</h2>
-    <!-- Each card is one project. Copy a <div class="pf-card"> block to add another. -->
-    <div class="pf-grid">
-      <a class="pf-card pf-card-dark" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=work" data-track="karpos_site" data-loc="work">
-        <span class="pf-yr">2026</span>
-        <h3>Karpos Consulting</h3>
-        <p>My consulting firm. The brand, website, client system and a library of 20 guides, kits and Playbooks.</p>
-        <span class="pf-go">karposconsulting.com</span>
-      </a>
-      <div class="pf-card">
-        <span class="pf-yr">2025 to 2026</span>
-        <h3>A mastermind community</h3>
-        <p>Owned it end to end, from pricing and funnel to member portal and referrals.</p>
-      </div>
-      <div class="pf-card">
-        <span class="pf-yr">2025 to 2026</span>
-        <h3>Treasury and finance</h3>
-        <p>Banking, merchant processing, forecasting and investor support at a growing company.</p>
-      </div>
-      <div class="pf-card">
-        <span class="pf-yr">2025</span>
-        <h3>Product launches</h3>
-        <p>Roadmaps and website launches in two-week sprints. Promoted twice in a year and named Rookie of the Year.</p>
-      </div>
-      <div class="pf-card">
-        <span class="pf-yr">2022 to 2025</span>
-        <h3>Nonprofit operations</h3>
-        <p>Budget, leadership team, facilities and events for 400+ people at a growing nonprofit.</p>
-      </div>
-      <div class="pf-card">
-        <span class="pf-yr">2020 to 2022</span>
-        <h3>College admissions</h3>
-        <p>Projects and admissions for a private college, with a simple process that recruited 25+ students.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== FAMILY AND FAITH ==================== -->
-<section class="pf-family pf-ground">
-  <div class="wrap pf-family-in pf-box pf-box-light">
-    <figure class="pf-family-pic"><img src="/family-sunset.jpg" alt="Alex with his wife and son at sunset" width="480" height="640"></figure>
-    <div>
+<!-- ==================== FAMILY AND FAITH (the map lines around the photo are drawn by hills.js) ==================== -->
+<section class="family">
+  <div class="wrap">
+    <img src="/family-sunset.jpg" alt="Alex with his wife and son at sunset" width="480" height="640">
+    <div class="family-words">
       <h2>The best part of my life is my family.</h2>
       <p>Everything I build is for them. My wife is my best friend, and being a dad is the job I take most seriously. I want my son to grow up seeing what it looks like to work hard, treat people well and build something that lasts.</p>
       <p>Faith is at the center of my life. It shapes how I work, how I treat people and why I care about building things that outlast me.</p>
@@ -203,30 +212,33 @@
   </div>
 </section>
 
+<div class="ridge" data-color="sage" aria-hidden="true"></div>
 <!-- ==================== FOLLOW ALONG: social links (menu link: Follow) ==================== -->
-<section class="pf-follow pf-ground" id="follow">
-  <div class="wrap pf-box pf-box-light">
-    <h2>Follow along</h2>
-    <p class="pf-follow-lede">I share what I&#39;m learning about building a business and leading people. Follow me, and follow what we&#39;re building at Karpos Consulting.</p>
-    <div class="pf-follow-cols">
+<section class="follow" id="follow">
+  <div class="wrap">
+    <div class="follow-top">
+      <h2>Follow along</h2>
+      <p>I share what I&rsquo;m learning about building a business and leading people. Follow me, and follow what we&rsquo;re building at Karpos Consulting.</p>
+    </div>
+    <div class="follow-cols">
       <div>
         <h3>Me</h3>
-        <div class="pf-links">
-          <a href="https://www.linkedin.com/in/alexkarpovage/" target="_blank" rel="noopener" data-track="social_linkedin" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</b><span>/in/alexkarpovage</span></a>
-          <a href="https://www.instagram.com/alex_karpovage/" target="_blank" rel="noopener" data-track="social_instagram" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</b><span>@alex_karpovage</span></a>
-          <a href="https://x.com/AlexKarpovage" target="_blank" rel="noopener" data-track="social_x" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.25 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/></svg>X</b><span>@AlexKarpovage</span></a>
-          <a href="https://www.facebook.com/alex.karpovage" target="_blank" rel="noopener" data-track="social_facebook" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Facebook</b><span>Alex Karpovage</span></a>
-        </div>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/alexkarpovage/" target="_blank" rel="noopener" data-track="social_linkedin" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><b>LinkedIn</b><span>/in/alexkarpovage</span></a></li>
+          <li><a href="https://www.instagram.com/alex_karpovage/" target="_blank" rel="noopener" data-track="social_instagram" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg><b>Instagram</b><span>@alex_karpovage</span></a></li>
+          <li><a href="https://x.com/AlexKarpovage" target="_blank" rel="noopener" data-track="social_x" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.25 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/></svg><b>X</b><span>@AlexKarpovage</span></a></li>
+          <li><a href="https://www.facebook.com/alex.karpovage" target="_blank" rel="noopener" data-track="social_facebook" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><b>Facebook</b><span>Alex Karpovage</span></a></li>
+        </ul>
       </div>
       <div>
         <h3>Karpos Consulting</h3>
-        <div class="pf-links">
-          <a href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=follow" data-track="karpos_site" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>Website</b><span>karposconsulting.com</span></a>
-          <a href="https://www.linkedin.com/company/karpos-consulting/" target="_blank" rel="noopener" data-track="karpos_linkedin" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</b><span>Karpos Consulting</span></a>
-          <a href="https://www.instagram.com/karposconsulting/" target="_blank" rel="noopener" data-track="karpos_instagram" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</b><span>@karposconsulting</span></a>
-          <a href="https://www.facebook.com/61596461662828" target="_blank" rel="noopener" data-track="karpos_facebook" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Facebook</b><span>Karpos Consulting</span></a>
-          <a href="https://x.com/KarposConsult" target="_blank" rel="noopener" data-track="karpos_x" data-loc="follow"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.25 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/></svg>X</b><span>@KarposConsult</span></a>
-        </div>
+        <ul>
+          <li><a href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=follow" data-track="karpos_site" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg><b>Website</b><span>karposconsulting.com</span></a></li>
+          <li><a href="https://www.linkedin.com/company/karpos-consulting/" target="_blank" rel="noopener" data-track="karpos_linkedin" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><b>LinkedIn</b><span>Karpos Consulting</span></a></li>
+          <li><a href="https://www.instagram.com/karposconsulting/" target="_blank" rel="noopener" data-track="karpos_instagram" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg><b>Instagram</b><span>@karposconsulting</span></a></li>
+          <li><a href="https://www.facebook.com/61596461662828" target="_blank" rel="noopener" data-track="karpos_facebook" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><b>Facebook</b><span>Karpos Consulting</span></a></li>
+          <li><a href="https://x.com/KarposConsult" target="_blank" rel="noopener" data-track="karpos_x" data-loc="follow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.25 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/></svg><b>X</b><span>@KarposConsult</span></a></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -235,9 +247,16 @@
 </main>
 
 <!-- ==================== FOOTER ==================== -->
+<div class="ridge" aria-hidden="true"></div>
 <footer><div class="wrap">
-  <span>&copy; 2026 Alex Karpovage. Nokomis, Florida.</span>
-  <span><a href="https://www.linkedin.com/in/alexkarpovage/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=footer" data-track="karpos_site" data-loc="footer">Karpos Consulting</a> &middot; <a href="/privacy.html">Privacy</a></span>
+  <span style="padding:8px 0">&copy; 2026 Alex Karpovage. Nokomis, Florida.</span>
+  <nav aria-label="Footer"><a href="https://www.linkedin.com/in/alexkarpovage/" target="_blank" rel="noopener">LinkedIn</a><a href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=footer" data-track="karpos_site" data-loc="footer">Karpos Consulting</a><a href="/privacy.html">Privacy</a></nav>
 </div></footer>
+
+<!-- ---- Drawings: contours.js must load first ---- -->
+<script src="/contours.js?v=1"></script>
+<script src="/summit.js?v=1"></script>
+<script src="/hills.js?v=1"></script>
+<script src="/trail.js?v=1"></script>
 </body>
 </html>

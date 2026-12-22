@@ -1,0 +1,214 @@
+/* =====================================================================
+   SITE LOOK (alexkarpovage.com), used by every page
+   Dark green is the main color, with sage lines and one warm sunlight color.
+   The top map is drawn by summit.js, the career map by trail.js and the dark hills by hills.js.
+   Sections: 1 colors  2 header  3 hero  4 story  5 trail  6 Karpos
+             7 family  8 follow  9 footer  10 links page
+             11 plain pages  12 less motion
+   ===================================================================== */
+
+/* ---------- 1. Colors and type ---------- */
+:root{
+  --green:#24352C;      /* THE main color: the ground under almost everything */
+  --deep:#192620;       /* one step darker: the hills and the sections they lead into */
+  --lift:#30453A;       /* one step lighter: rows and hover */
+  --sage:#B9C9B6;       /* the one light section, and the map lines */
+  --ink:#192620;        /* text on light colors */
+  --pale:#F0EFE4;       /* headings and text on green */
+  --pale-soft:#BFCCBE;  /* quieter text on green */
+  --sun:#F3E3AE;        /* sunlight: buttons, the trail and the AK marker */
+  --serif:"Libre Baskerville",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--deep);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--green);color:var(--pale);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+p,.services span{text-wrap:pretty}
+.keep{white-space:nowrap}
+h2{font-size:clamp(31px,4.1vw,54px);line-height:1.16}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:50;background:var(--sun);color:var(--ink);padding:12px 18px;border-radius:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:6px}
+.follow :focus-visible{outline-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font:600 16px/1.2 var(--sans);text-decoration:none;text-align:center;transition:background-color .2s,color .2s,box-shadow .2s}
+.btn-main{background:var(--sun);color:var(--ink)}
+.btn-main:hover{background:#FCF3D3}
+.btn-line{box-shadow:inset 0 0 0 1.5px var(--pale-soft);color:var(--pale)}
+.btn-line:hover{background:var(--pale);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.dark{background:var(--deep)}
+
+/* ---------- 2. Header ---------- */
+.head{position:absolute;inset:0 0 auto;z-index:20}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px}
+.name{display:inline-flex;align-items:center;gap:12px;font:700 17px var(--sans);text-decoration:none}
+.mono{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sun);color:var(--ink);font:700 14px var(--sans)}
+.head nav{display:flex;align-items:center;gap:30px;font-weight:500;font-size:16px}
+.head nav a{text-decoration:none;padding:10px 0}
+.head nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.head nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* ---------- 3. Hero: the photo on the map, and the words ---------- */
+.hero{position:relative;overflow:hidden;background:var(--green)}
+.summit{position:absolute;inset:0}
+.summit canvas,.summit svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,80px);align-items:center;min-height:max(660px,min(100svh,860px));padding:110px clamp(12px,4.5vw,64px) 190px 0}
+.hero-words{grid-area:1/1;justify-self:start}
+/* the headshot is an 800 pixel file: 280 is as big as it should ever go */
+.me{position:relative;grid-area:1/2;justify-self:end;width:280px;height:280px;border-radius:50%;object-fit:cover;border:6px solid var(--sun);box-shadow:0 22px 50px -14px rgba(8,14,11,.7)}
+.hero h1{font-size:clamp(28px,min(9vw,60px),60px);line-height:1.1;letter-spacing:-.03em}
+.hello{display:block}
+.role{font:400 clamp(18px,1.55vw,22px)/1.5 var(--serif);margin-top:22px;max-width:32em;text-wrap:balance}
+.lede{margin-top:16px;max-width:33em;font-size:18px;color:var(--pale-soft)}
+.hero .btns{margin-top:30px}
+.summit path{fill:none;stroke-linecap:round}
+.ahead{stroke:rgba(240,239,228,.5);stroke-width:3;stroke-dasharray:1 9}
+.edge{stroke:var(--deep);stroke-width:9}
+.walked{stroke:var(--sun);stroke-width:4.5}
+.edge,.walked{stroke-dasharray:1;stroke-dashoffset:1}
+.summit.ready .edge,.summit.ready .walked{animation:climb 2.6s .5s cubic-bezier(.45,.05,.3,1) forwards}
+/* stops along the way fill in as the trail reaches them */
+.summit circle{fill:var(--green);stroke:var(--sun);stroke-width:2}
+.summit.ready circle{animation:reach .3s forwards}
+@media (max-width:1149px){.summit svg{display:none}}
+@keyframes reach{to{fill:var(--sun)}}
+@keyframes climb{to{stroke-dashoffset:0}}
+@media (min-width:900px){.hero h1{font-size:clamp(44px,5.1vw,76px);line-height:1.06}}
+
+/* ---------- 4. Story: a short letter on the dark hill ---------- */
+.story{padding:clamp(40px,5vw,72px) 0 clamp(88px,11vw,160px)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.story p{font:400 clamp(18px,1.45vw,20px)/1.8 var(--serif);color:#DCE3D8}
+.story p+p{margin-top:1.2em}
+.story .small{font:400 16px/1.6 var(--sans);color:var(--pale-soft)}
+
+/* ---------- 5. The trail: stops on the left, map on the right ---------- */
+.trail{--stacked:0;position:relative;overflow:clip;background:var(--green)}
+.trail,.family{margin-top:-1px}
+/* the dark section above melts into this one instead of stopping at a line */
+.trail::before,.family::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:200px;background:linear-gradient(var(--deep),transparent);pointer-events:none}
+.trail-map{position:sticky;top:0;height:100vh;height:100svh;margin-left:36%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.trail-map canvas{display:block;width:100%;height:100%}
+.trail-list{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;padding:clamp(80px,11vh,130px) 0 62vh;pointer-events:none}
+.trail-list>*{max-width:430px;pointer-events:auto}
+.trail-list ol{margin-top:12vh}
+.stop{padding:0 0 25vh;color:#9DB0A0;transition:color .4s}
+.stop:last-child{padding-bottom:0}
+.stop h3{font-size:clamp(23px,2vw,29px);line-height:1.25}
+.stop time,.stop .when{display:block;font:500 16px/1.5 var(--sans);margin:6px 0 12px}
+.stop.here{color:var(--pale)}
+.stop .btn{margin-top:20px}
+
+/* ---------- 6. What I'm building now ---------- */
+.ridge{position:relative;height:170px;margin-top:-170px;z-index:3;pointer-events:none}
+.ridge canvas{display:block}
+.karpos{padding:clamp(48px,6vw,84px) 0 clamp(88px,10vw,150px)}
+.karpos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.karpos p{margin-top:20px;color:var(--pale-soft);max-width:36em}
+.karpos .why{font:400 clamp(18px,1.45vw,20px)/1.75 var(--serif);color:var(--pale);margin-top:28px}
+.karpos .btns{margin-top:32px}
+.services li{padding:22px 0}
+.services strong{display:block;font:400 clamp(25px,2.5vw,35px)/1.2 var(--serif);letter-spacing:-.01em}
+.services span{display:block;margin-top:6px;color:var(--pale-soft)}
+
+/* ---------- 7. Family ---------- */
+.family{position:relative;overflow:hidden;padding:clamp(88px,10vw,140px) 0 clamp(200px,21vw,300px)}
+.rings{position:absolute;left:0;top:0;width:100%;height:100%}
+.family .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,8vw,130px);align-items:center}
+.family img{width:min(100%,430px);height:auto;border-radius:12px;margin-inline:auto;box-shadow:0 30px 60px -28px rgba(6,12,9,.8)}
+/* a soft patch of ground behind the words keeps the map lines off them */
+.family-words{position:relative;isolation:isolate}
+.family-words::before{content:"";position:absolute;z-index:-1;inset:-30px -34px;background:var(--green);filter:blur(22px)}
+.family p{margin-top:22px;font:400 clamp(17px,1.35vw,19px)/1.8 var(--serif);max-width:34em;color:#DCE3D8}
+
+/* ---------- 8. Follow along ---------- */
+.follow{background:var(--sage);color:var(--ink);padding:clamp(28px,3.5vw,50px) 0 clamp(200px,20vw,270px)}
+.follow-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(40px,7vw,110px);align-items:end}
+.follow-top p{max-width:34em}
+.follow-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);margin-top:clamp(36px,5vw,64px)}
+.follow h3{font-size:22px;margin-bottom:10px}
+.follow li a{display:flex;align-items:center;gap:16px;min-height:62px;padding:8px 14px;margin:0 -14px;border-radius:12px;text-decoration:none;transition:background-color .2s,color .2s}
+.follow li b{font-weight:600}
+.follow li span{margin-left:auto;color:#34463B;overflow-wrap:anywhere;text-align:right;transition:color .2s}
+.follow li a:hover{background:var(--green);color:var(--pale)}
+.follow li a:hover span{color:var(--pale-soft)}
+.ico{width:22px;height:22px;flex:none}
+
+/* ---------- 9. Footer ---------- */
+footer{background:var(--deep);color:var(--pale-soft);padding:20px 0 44px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{display:inline-block;padding:8px 0;margin-left:22px;text-underline-offset:4px}
+footer a:hover{color:var(--pale)}
+footer nav a:first-child{margin-left:0}
+
+/* ---------- 10. Links page (for social bios) ---------- */
+.lk{background:var(--deep);color:var(--pale)}
+.lk .hero{display:grid;place-items:center;height:clamp(300px,40svh,380px);padding-bottom:64px}
+.lk .me{grid-area:auto;justify-self:center;width:172px;height:172px;border-width:5px}
+.lk .ridge{height:90px;margin-top:-90px}
+.lk main{width:min(560px,100% - 44px);margin-inline:auto;padding:22px 0 40px}
+.lk h1{font-size:clamp(33px,9vw,46px);line-height:1.15;text-align:center}
+.lk main>p{margin-top:12px;text-align:center;color:var(--pale-soft);text-wrap:balance}
+.lk .first{margin-top:28px}
+.lk h2{font-size:23px;margin:38px 0 14px}
+.lk li+li{margin-top:10px}
+.lk li a{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 20px;border-radius:14px;background:var(--lift);text-decoration:none;transition:background-color .2s,color .2s}
+.lk li b{font-weight:600}
+.lk li span{margin-left:auto;color:var(--pale-soft);font-size:15px;text-align:right;transition:color .2s}
+.lk li a:hover,.lk li a.top{background:var(--sun);color:var(--ink)}
+.lk li a:hover span,.lk li a.top span{color:#3B463F}
+.lk li a.top:hover{background:#FBF4DA}
+.lk .btn{width:100%;margin-top:38px}
+
+/* ---------- 11. Plain pages: privacy and "page not found" ---------- */
+.plain main{width:min(720px,100% - 48px);margin-inline:auto;padding:clamp(130px,16vh,180px) 0 clamp(200px,20vw,260px);min-height:86svh}
+.plain h1{font-size:clamp(38px,5vw,60px);line-height:1.12}
+.plain h2{font-size:26px;margin-top:44px}
+.plain p{margin-top:14px;color:var(--pale-soft)}
+.plain p a{color:var(--pale);text-underline-offset:4px}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width:899px){
+  .wrap{width:min(640px,100% - 44px)}
+  .head .wrap{min-height:76px}
+  .head nav a:not(.btn){display:none}
+  .hero-in{display:block;min-height:0;padding:100px 0 150px}
+  .me{width:188px;height:188px;border-width:5px;margin:14px auto 0}
+  .hero-words{margin-top:44px}
+  .lk .me{margin:0}
+  .story .wrap,.karpos .wrap,.family .wrap,.follow-top,.follow-cols{grid-template-columns:minmax(0,1fr)}
+  .follow-top{align-items:start}
+  .family .wrap{gap:64px}
+  .family img{width:min(78%,360px)}
+  .ridge{height:110px;margin-top:-110px}
+  /* the map stays at the top while the stops scroll under it */
+  .trail{--stacked:1;padding-top:64px}
+  .trail-map{height:43vh;height:43svh;margin:28px 0 0;z-index:3;background:var(--green);-webkit-mask-image:none;mask-image:none}
+  .trail-map canvas{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+  .trail-map::after{content:"";position:absolute;inset:100% 0 auto;height:26px;background:linear-gradient(var(--green),transparent)}
+  .trail-head{position:relative;z-index:2;width:min(640px,100% - 44px);margin-inline:auto}
+  .trail-list{margin-top:0;padding:30px 0 190px}
+  .trail-list>*{max-width:none}
+  .trail-list ol{margin-top:0}
+  .stop{padding-bottom:104px}
+}
+@media (max-width:430px){
+  .name{font-size:15px;gap:9px;white-space:nowrap}
+  .mono{width:38px;height:38px}
+  .head .wrap{gap:10px}
+  .head nav .btn{padding:0 15px;font-size:13.5px;white-space:nowrap}
+  .hero .btns .btn,.karpos .btns .btn{width:100%}
+  .follow li a{gap:12px}
+  .follow li span{font-size:15px}
+}
+@media (max-width:374px){.name{font-size:0;gap:0}}
+@media (min-width:900px){.trail-head{position:absolute;z-index:3;left:max(24px,calc(50vw - 620px));top:clamp(80px,11vh,130px);max-width:430px}.trail-list ol{margin-top:34vh}}
+
+/* ---------- 12. Visitors who ask for less motion ---------- */
+@media (prefers-reduced-motion:reduce){.edge,.walked{animation:none!important;stroke-dashoffset:0}.summit circle{animation:none!important;fill:var(--sun)}html{scroll-behavior:auto}*{transition:none!important}}
