@@ -4,7 +4,8 @@
      HOME PAGE (alexkarpovage.com)
      Alex's personal site. One long page: hero, story, the trail (past work
      on a map), Karpos Consulting, family and social links.
-     Colors and layout: site.css. Hills: dawn.js. Map: trail.js.
+     Colors and layout: site.css. Top map: summit.js. Career map: trail.js.
+     Dark hills and the lines around the family photo: hills.js.
      ====================================================================== -->
 <head>
 <!-- ---- Page basics: title and the description Google shows in search results ---- -->
@@ -28,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alexkarpovage.com/og-image.jpg">
 <!-- ---- Browser color and the round "AK" tab icon ---- -->
-<meta name="theme-color" content="#CFDACB"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#DDE4D6"><meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231F2522'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23839B83' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='%23EEEDE9' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/headshot.jpg">
 <!-- ---- Google profile info: tells search engines who Alex is, where he works and his social links ---- -->
@@ -94,9 +95,16 @@
 
 <main id="main">
 
-<!-- ==================== HERO: hello, one-line intro, buttons. The hills are drawn behind by dawn.js ==================== -->
+<!-- ==================== HERO: photo, hello, one-line intro, buttons. The map behind is drawn by summit.js ==================== -->
 <section class="hero">
-  <div class="wrap hero-words">
+  <div class="summit" aria-hidden="true">
+    <canvas></canvas>
+    <!-- the trail up to the photo: a dotted line, then a solid one that draws itself -->
+    <svg><path class="ahead"></path><path class="edge" pathLength="1"></path><path class="walked" pathLength="1"></path><circle r="6.5"></circle><circle r="6.5"></circle><circle r="6.5"></circle><circle r="6.5"></circle></svg>
+  </div>
+  <div class="wrap hero-in">
+    <img class="me" src="/headshot.jpg" alt="Alex Karpovage" width="800" height="800" fetchpriority="high">
+    <div class="hero-words">
     <!-- "Hi" changes to good morning, afternoon or evening by the visitor's clock -->
     <h1><span class="hello"><span data-hello>Hi</span>,</span> I&rsquo;m Alex Karpovage.</h1>
     <p class="role">Founder of Karpos Consulting. Project manager, husband and dad.</p>
@@ -105,12 +113,10 @@
       <a class="btn btn-main" href="https://karposconsulting.com/?utm_source=alexkarpovage&amp;utm_medium=referral&amp;utm_campaign=hero" data-track="karpos_site" data-loc="hero">Visit Karpos Consulting</a>
       <a class="btn btn-line" href="https://www.linkedin.com/in/alexkarpovage/" target="_blank" rel="noopener" data-track="social_linkedin" data-loc="hero">Follow me on LinkedIn</a>
     </div>
-  </div>
-  <div class="dawn">
-    <div class="dawn-sun"></div>
-    <img class="dawn-alex" src="/alex-cutout.webp" alt="Alex Karpovage" width="930" height="1085" fetchpriority="high">
+    </div>
   </div>
 </section>
+<div class="ridge" aria-hidden="true"></div>
 
 <!-- ==================== MY STORY: a short letter (menu link: Story) ==================== -->
 <section class="story dark" id="story">
@@ -195,7 +201,7 @@
   </div>
 </section>
 
-<!-- ==================== FAMILY AND FAITH (the map lines around the photo are drawn by dawn.js) ==================== -->
+<!-- ==================== FAMILY AND FAITH (the map lines around the photo are drawn by hills.js) ==================== -->
 <section class="family">
   <div class="wrap">
     <img src="/family-sunset.jpg" alt="Alex with his wife and son at sunset" width="480" height="640">
@@ -249,7 +255,8 @@
 
 <!-- ---- Drawings: contours.js must load first ---- -->
 <script src="/contours.js?v=1"></script>
-<script src="/dawn.js?v=1"></script>
+<script src="/summit.js?v=1"></script>
+<script src="/hills.js?v=1"></script>
 <script src="/trail.js?v=1"></script>
 </body>
 </html>

@@ -3,7 +3,8 @@
    The map-line drawing used across the site. Give it a rule for how high
    the land is at any spot, and it finds the lines of equal height, the
    same way a trail map does.
-   Used by dawn.js (the hills) and trail.js (the career map).
+   Used by summit.js (the top map), trail.js (the career map) and
+   hills.js (the dark hills and the lines around the family photo).
    ===================================================================== */
 window.Contours = (function () {
   // Smooth, natural-looking bumps. Same input always gives the same land.

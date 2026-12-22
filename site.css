@@ -1,7 +1,7 @@
 /* =====================================================================
    SITE LOOK (alexkarpovage.com), used by every page
    Sage and charcoal green, with one warm color for the sunlight.
-   The hills are drawn by dawn.js and the map by trail.js.
+   The top map is drawn by summit.js, the career map by trail.js and the dark hills by hills.js.
    Sections: 1 colors  2 header  3 hero  4 story  5 trail  6 Karpos
              7 family  8 follow  9 footer  10 links page
              11 plain pages  12 less motion
@@ -56,26 +56,35 @@ h2{font-size:clamp(31px,4.1vw,54px);line-height:1.16}
 .head nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .head nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 
-/* ---------- 3. Hero: the words, the sky, the hills and Alex ---------- */
-.hero{position:relative;overflow:hidden;min-height:max(720px,min(100svh,980px));background:linear-gradient(180deg,var(--sky) 0%,#DAE2D2 34%,#ECE9D2 62%,#DDE4D6 100%)}
-.hero-words{position:relative;z-index:12;padding-top:clamp(140px,19vh,196px)}
+/* ---------- 3. Hero: the photo on the map, and the words ---------- */
+.hero{position:relative;overflow:hidden;background:var(--mist)}
+.summit{position:absolute;inset:0}
+.summit canvas,.summit svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,80px);align-items:center;min-height:max(660px,min(100svh,860px));padding:110px clamp(12px,4.5vw,64px) 190px 0}
+.hero-words{grid-area:1/1;justify-self:start}
+/* the headshot is an 800 pixel file: 280 is as big as it should ever go */
+.me{position:relative;grid-area:1/2;justify-self:end;width:280px;height:280px;border-radius:50%;object-fit:cover;border:6px solid #F1EDDA;box-shadow:0 18px 44px -16px rgba(31,37,34,.45)}
 .hero h1{font-size:clamp(28px,min(9vw,60px),60px);line-height:1.1;letter-spacing:-.03em}
 .hello{display:block}
-@media (min-width:900px){.hero h1{font-size:clamp(46px,5.5vw,82px);line-height:1.06}}
 .role{font:400 clamp(18px,1.55vw,22px)/1.5 var(--serif);margin-top:22px;max-width:32em;text-wrap:balance}
 .lede{margin-top:16px;max-width:33em;font-size:18px;color:#2F3A33}
 .hero .btns{margin-top:30px}
-.dawn{position:absolute;inset:0;pointer-events:none}
-.dawn-sun{position:absolute;z-index:1;left:57%;bottom:36%;width:min(13vw,190px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:#FBF5DB;box-shadow:0 0 60px 30px rgba(251,243,212,.75),0 0 220px 130px rgba(246,232,188,.62)}
-.dawn-alex{position:absolute;z-index:6;right:max(2vw,calc(50vw - 660px));bottom:3%;height:min(72%,690px);width:auto;max-width:none;filter:saturate(.96) drop-shadow(0 10px 40px rgba(31,37,34,.20))}
-.dawn-ridge{position:absolute;opacity:0;transition:opacity .7s;will-change:transform}
-.dawn.ready .dawn-ridge{opacity:1}
-.dawn-ridge canvas{position:absolute;left:0;top:0}
-.dawn-lit{opacity:0;transition:opacity .5s;-webkit-mask-image:radial-gradient(260px circle at var(--x) var(--y),#000,transparent);mask-image:radial-gradient(260px circle at var(--x) var(--y),#000,transparent)}
-.dawn.lit .dawn-lit{opacity:.8}
+.summit path{fill:none;stroke-linecap:round}
+.ahead{stroke:rgba(31,37,34,.5);stroke-width:3;stroke-dasharray:1 9}
+.edge{stroke:#EEEEDA;stroke-width:9}
+.walked{stroke:var(--ink);stroke-width:4.5}
+.edge,.walked{stroke-dasharray:1;stroke-dashoffset:1}
+.summit.ready .edge,.summit.ready .walked{animation:climb 2.6s .5s cubic-bezier(.45,.05,.3,1) forwards}
+/* stops along the way fill in as the trail reaches them */
+.summit circle{fill:#E6EADB;stroke:var(--ink);stroke-width:2}
+.summit.ready circle{animation:reach .3s forwards}
+@media (max-width:1149px){.summit svg{display:none}}
+@keyframes reach{to{fill:var(--ink)}}
+@keyframes climb{to{stroke-dashoffset:0}}
+@media (min-width:900px){.hero h1{font-size:clamp(44px,5.1vw,76px);line-height:1.06}}
 
 /* ---------- 4. Story: a short letter on the dark hill ---------- */
-.story{padding:clamp(56px,8vw,110px) 0 clamp(88px,11vw,160px)}
+.story{padding:clamp(40px,5vw,72px) 0 clamp(88px,11vw,160px)}
 .story .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
 .story p{font:400 clamp(18px,1.45vw,20px)/1.8 var(--serif);color:#D5DCD0}
 .story p+p{margin-top:1.2em}
@@ -139,9 +148,9 @@ footer nav a:first-child{margin-left:0}
 
 /* ---------- 10. Links page (for social bios) ---------- */
 .lk{background:var(--ink);color:var(--pale)}
-.lk .hero{height:clamp(270px,38svh,400px);min-height:0;padding:0}
-.lk .dawn-alex{left:50%;right:auto;translate:-50% 0;bottom:6%;height:84%;width:auto}
-.lk .dawn-sun{left:calc(50% - 150px);bottom:46%;width:78px;box-shadow:0 0 40px 20px rgba(251,243,212,.75),0 0 120px 70px rgba(246,232,188,.6)}
+.lk .hero{display:grid;place-items:center;height:clamp(300px,40svh,380px);padding-bottom:64px}
+.lk .me{grid-area:auto;justify-self:center;width:172px;height:172px;border-width:5px}
+.lk .ridge{height:90px;margin-top:-90px}
 .lk main{width:min(560px,100% - 44px);margin-inline:auto;padding:22px 0 40px}
 .lk h1{font-size:clamp(33px,9vw,46px);line-height:1.15;text-align:center}
 .lk main>p{margin-top:12px;text-align:center;color:var(--pale-soft);text-wrap:balance}
@@ -168,13 +177,10 @@ footer nav a:first-child{margin-left:0}
   .wrap{width:min(640px,100% - 44px)}
   .head .wrap{min-height:76px}
   .head nav a:not(.btn){display:none}
-  .hero{min-height:0;padding-bottom:min(104vw,640px)}
-  .hero-words{padding-top:108px}
-  .dawn-alex{right:auto;left:50%;translate:-50% 0;height:auto;width:min(84vw,520px);bottom:0}
-  .dawn-sun{left:17%;bottom:min(62vw,390px);width:88px;box-shadow:0 0 40px 20px rgba(251,243,212,.75),0 0 120px 70px rgba(246,232,188,.6)}
-  .lk .hero{padding:0}
-  .lk .dawn-alex{height:84%;width:auto;bottom:6%}
-  .lk .dawn-sun{left:19%;bottom:46%;width:64px}
+  .hero-in{display:block;min-height:0;padding:100px 0 150px}
+  .me{width:188px;height:188px;border-width:5px;margin:14px auto 0}
+  .hero-words{margin-top:44px}
+  .lk .me{margin:0}
   .story .wrap,.karpos .wrap,.family .wrap,.follow-top,.follow-cols{grid-template-columns:minmax(0,1fr)}
   .follow-top{align-items:start}
   .family .wrap{gap:64px}
@@ -204,4 +210,4 @@ footer nav a:first-child{margin-left:0}
 @media (min-width:900px){.trail-head{position:absolute;z-index:3;left:max(24px,calc(50vw - 620px));top:clamp(80px,11vh,130px);max-width:430px}.trail-list ol{margin-top:34vh}}
 
 /* ---------- 12. Visitors who ask for less motion ---------- */
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.edge,.walked{animation:none!important;stroke-dashoffset:0}.summit circle{animation:none!important;fill:var(--ink)}html{scroll-behavior:auto}*{transition:none!important}}
